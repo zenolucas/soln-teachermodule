@@ -38,7 +38,7 @@ templ QuizPage(p layout.Page, h ui.Header, classroomID, minigameID string, sum t
 					Edit questions
 				</a>
 			}
-			<div role="tablist" class="tabs tabs-bordered">
+			<div role="tablist" class="tabs tabs-bordered [&>.tab]:whitespace-nowrap max-sm:overflow-x-auto">
 				<a href="#summary" class="tab tab-active">Summary</a>
 				<a href="#by-question" class="tab">By question</a>
 				<a href="#by-student" class="tab">By student</a>

@@ -50,11 +50,11 @@ templ FractionRows(rows []FractionRow, sel int, worded bool) {
 	if len(rows) == 0 {
 		<p class="text-center text-neutral py-8">No questions yet. Add one with Add question.</p>
 	} else {
-		<div class="grid grid-cols-[40px_1fr_80px_150px_24px] items-center px-4 h-10 text-xs font-bold opacity-60 border-b border-base-300">
+		<div class="grid grid-cols-[28px_1fr_56px_16px] md:grid-cols-[40px_1fr_80px_150px_24px] items-center px-4 h-10 text-xs font-bold opacity-60 border-b border-base-300">
 			<span>#</span>
 			<span>Question</span>
 			<span>Answer</span>
-			<span>Class accuracy</span>
+			<span class="max-md:hidden">Class accuracy</span>
 			<span></span>
 		</div>
 		for _, row := range rows {
@@ -66,7 +66,7 @@ templ FractionRows(rows []FractionRow, sel int, worded bool) {
 				hx-target="#question-drawer"
 				hx-swap="innerHTML"
 				class={
-					"grid grid-cols-[40px_1fr_80px_150px_24px] items-center px-4 h-[66px] cursor-pointer hover:bg-base-200 border-b border-base-300 last:border-b-0",
+					"grid grid-cols-[28px_1fr_56px_16px] md:grid-cols-[40px_1fr_80px_150px_24px] items-center px-4 h-[66px] cursor-pointer hover:bg-base-200 border-b border-base-300 last:border-b-0",
 					templ.KV("is-selected", row.QuestionID == sel),
 				}
 			>
@@ -82,7 +82,7 @@ templ FractionRows(rows []FractionRow, sel int, worded bool) {
 				}
 				<span class="text-neutral font-semibold">{ row.Answer }</span>
 				if row.AccuracyTotal > 0 {
-					<div class="flex items-center gap-2">
+					<div class="flex items-center gap-2 max-md:hidden">
 						<div class="w-[72px] h-1.5 rounded bg-base-300 overflow-hidden">
 							<div
 								class={ "h-full", barWidthPct(row.AccuracyPct), templ.KV("bg-success", row.AccuracyPct >= 60), templ.KV("bg-error", row.AccuracyPct < 60) }
@@ -91,7 +91,7 @@ templ FractionRows(rows []FractionRow, sel int, worded bool) {
 						<span class="text-[13px]">{ fmt.Sprint(row.AccuracyPct) }%</span>
 					</div>
 				} else {
-					<span class="text-neutral">—</span>
+					<span class="text-neutral max-md:hidden">—</span>
 				}
 				<i class="fa-solid fa-chevron-right text-[11px] opacity-60" aria-hidden="true"></i>
 			</div>

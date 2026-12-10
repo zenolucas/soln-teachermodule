@@ -66,7 +66,7 @@ templ Overview(p layout.Page, room types.Classroom, sum types.ClassroomSummary, 
 								<span class="text-[13.5px] font-bold">{ world.Title }</span>
 								<span class="text-[12.5px] opacity-60">{ world.Topic }</span>
 							</div>
-							<div class="grid grid-cols-6 gap-2.5">
+							<div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
 								for _, scene := range world.Scenes {
 									@sceneProgressCell(scene, scenes[scene.MinigameID])
 								}
