@@ -28,3 +28,9 @@ func HandleAboutIndex(w http.ResponseWriter, r *http.Request) error {
 	}
 	return render(w, r, about.Index(page))
 }
+
+// HandleNotFound answers every path no route matches: the styled error page for a
+// browser, plain text for htmx and the game (see renderErrorPage).
+func HandleNotFound(w http.ResponseWriter, r *http.Request) error {
+	return renderErrorPage(w, r, http.StatusNotFound, "This page doesn't exist.")
+}

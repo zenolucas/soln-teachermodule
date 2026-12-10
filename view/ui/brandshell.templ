@@ -1,0 +1,18 @@
+package ui
+
+// BrandShell is the frame for the pages a teacher sees outside the portal's shell:
+// log in, register, and the full-page errors. It matches the landing page: the
+// lighthouse art's own background (#352B40) with the pixel logo, then the page's
+// content on a light card, so the auth forms and the error message stay in the
+// portal's own (nord) styling.
+templ BrandShell() {
+	<div class="min-h-screen bg-[#352b40] flex flex-col items-center px-4 py-10 sm:py-16">
+		<a href="/" class="block" aria-label="Sol'n home">
+			<img src="/public/images/bg/soln-card-image.png" alt="Sol'n" width="384" height="140" class="w-[240px] sm:w-[288px] h-auto [image-rendering:pixelated]"/>
+		</a>
+		<div class="w-full max-w-md mt-6 bg-base-100 rounded-box shadow-2xl shadow-black/30 p-6 sm:p-8">
+			{ children... }
+		</div>
+		<a href="/" class="mt-6 text-sm text-[#f0e9c9]/70 hover:text-[#f0e9c9]"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Back to the Sol'n home page</a>
+	</div>
+}
