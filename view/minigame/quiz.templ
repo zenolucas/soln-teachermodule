@@ -25,11 +25,11 @@ templ QuizRows(rows []QuizRow) {
 	if len(rows) == 0 {
 		<p class="text-center text-neutral py-8">No questions yet. Add one with Add question.</p>
 	} else {
-		<div class="grid grid-cols-[40px_1fr_90px_130px] items-center px-4 h-10 text-xs font-bold opacity-60 border-b border-base-300">
+		<div class="grid grid-cols-[28px_1fr_auto] md:grid-cols-[40px_1fr_90px_130px] items-center px-4 h-10 text-xs font-bold opacity-60 border-b border-base-300">
 			<span>#</span>
 			<span>Question</span>
 			<span>Answer</span>
-			<span>Class accuracy</span>
+			<span class="max-md:hidden">Class accuracy</span>
 		</div>
 		for _, row := range rows {
 			<div
@@ -39,20 +39,20 @@ templ QuizRows(rows []QuizRow) {
 				hx-get={ fmt.Sprintf("/question/edit?minigameID=%d&classroomID=%d&questionID=%d", row.MinigameID, row.ClassroomID, row.QuestionID) }
 				hx-target="#question-drawer"
 				hx-swap="innerHTML"
-				class="grid grid-cols-[40px_1fr_90px_130px] items-center px-4 h-[58px] cursor-pointer hover:bg-base-200 border-b border-base-300 last:border-b-0"
+				class="grid grid-cols-[28px_1fr_auto] md:grid-cols-[40px_1fr_90px_130px] items-center px-4 h-[58px] cursor-pointer hover:bg-base-200 border-b border-base-300 last:border-b-0"
 			>
 				<span class="text-[13px] font-bold opacity-60">{ fmt.Sprint(row.Number) }</span>
 				<span class="truncate pr-4">{ row.QuestionText }</span>
 				<span class="justify-self-start px-2 py-0.5 rounded-box bg-success/30 text-[13px] font-bold">{ row.Answer }</span>
 				if row.AccuracyTotal > 0 {
-					<div class="flex items-center gap-2">
+					<div class="flex items-center gap-2 max-md:hidden">
 						<div class="w-[60px] h-1.5 rounded bg-base-300 overflow-hidden">
 							<div class={ "h-full", barWidthPct(row.AccuracyPct), templ.KV("bg-success", row.AccuracyPct >= 60), templ.KV("bg-error", row.AccuracyPct < 60) }></div>
 						</div>
 						<span class="text-[13px]">{ fmt.Sprint(row.AccuracyPct) }%</span>
 					</div>
 				} else {
-					<span class="text-neutral">—</span>
+					<span class="text-neutral max-md:hidden">—</span>
 				}
 			</div>
 		}

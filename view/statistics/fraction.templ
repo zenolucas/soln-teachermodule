@@ -65,7 +65,7 @@ templ FractionPage(p layout.Page, h ui.Header, classroomID, minigameID string, s
 					Edit questions
 				</a>
 			}
-			<div role="tablist" class="tabs tabs-bordered">
+			<div role="tablist" class="tabs tabs-bordered [&>.tab]:whitespace-nowrap max-sm:overflow-x-auto">
 				<a href="#summary" class="tab tab-active">Summary</a>
 				<a href="#by-question" class="tab">By question</a>
 				<a href="#by-student" class="tab">By student</a>
@@ -97,7 +97,7 @@ templ FractionPage(p layout.Page, h ui.Header, classroomID, minigameID string, s
 				</div>
 			</div>
 			<div id="by-question" class="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-4 scroll-mt-4">
-				<div class="bg-base-100 rounded-box border border-base-content/10 p-4 flex flex-col overflow-hidden">
+				<div class="bg-base-100 rounded-box border border-base-content/10 p-4 flex flex-col overflow-hidden max-sm:overflow-x-auto">
 					<div class="flex items-baseline justify-between mb-2">
 						<span class="text-[15px] font-bold">By question</span>
 						<div class="flex gap-3.5 text-xs opacity-60">
@@ -108,7 +108,7 @@ templ FractionPage(p layout.Page, h ui.Header, classroomID, minigameID string, s
 					if len(questions) == 0 {
 						<p class="text-sm opacity-60 py-4">This scene doesn't have any questions yet.</p>
 					} else {
-						<table data-sortable class="w-full text-[14.5px]">
+						<table data-sortable class="w-full min-w-[520px] text-[14.5px]">
 							<thead>
 								<tr class="text-xs font-bold opacity-60 text-left">
 									<th class="py-2"></th>

@@ -79,12 +79,12 @@ templ StudentPage(p layout.Page, classroomID string, room types.Classroom, ins t
 					{Label: "Students", Href: fmt.Sprintf("/classroom/students?classroom_id=%s", classroomID)},
 					{Label: fmt.Sprintf("%s %s", ins.Firstname, ins.Lastname)},
 				})
-				<div class="flex items-center gap-3.5">
+				<div class="flex flex-wrap items-center gap-3.5">
 					<span class="w-[52px] h-[52px] shrink-0 rounded-full bg-secondary text-base-content flex items-center justify-center text-lg font-bold">
 						{ ui.Initials(ins.Firstname, ins.Lastname) }
 					</span>
-					<div class="flex-1 min-w-0 flex flex-col gap-1">
-						<h1 class="text-[22px] font-bold">{ ins.Firstname } { ins.Lastname }</h1>
+					<div class="flex-1 basis-56 min-w-0 flex flex-col gap-1">
+						<h1 class="text-xl sm:text-[22px] font-bold leading-tight">{ ins.Firstname } { ins.Lastname }</h1>
 						<div class="flex items-center gap-2 flex-wrap text-[13px] opacity-70">
 							<span>
 								if ins.Completed {
@@ -123,9 +123,10 @@ templ StudentPage(p layout.Page, classroomID string, room types.Classroom, ins t
 					</span>
 				</div>
 			</div>
-			<div class="bg-base-100 rounded-box border border-base-content/10 p-4 flex flex-col gap-3">
+			<div class="bg-base-100 rounded-box border border-base-content/10 p-4 flex flex-col gap-3 max-lg:overflow-x-auto">
 				<span class="text-[15px] font-bold">Journey</span>
-				<div class="grid grid-cols-12 gap-2">
+				<!-- Twelve tiles don't fit a phone; the strip scrolls sideways there (DEC-28). -->
+				<div class="grid grid-cols-12 gap-2 max-lg:min-w-[760px] max-lg:pb-1">
 					for _, tile := range journey {
 						@journeyTile(tile, ins.UserID, classroomID)
 					}
@@ -275,7 +276,7 @@ templ FractionDetail(scene types.Scene, rows []FractionQuestionStat) {
 	if len(rows) == 0 {
 		<p class="text-sm opacity-60 py-4">This minigame doesn't have any questions yet.</p>
 	} else {
-		<table class="w-full text-[14.5px]">
+		<table class="w-full min-w-[480px] text-[14.5px]">
 			<thead>
 				<tr class="text-xs font-bold opacity-60 text-left">
 					<th class="py-2"></th>
@@ -309,9 +310,9 @@ type MinigameAttemptRow struct {
 // load, unlike the left scene-detail panel, since it always shows every fraction/
 // worded scene at once rather than following the journey-tile selection.
 templ MinigameAttempts(rows []MinigameAttemptRow) {
-	<div class="bg-base-100 rounded-box border border-base-content/10 p-4 flex flex-col gap-1.5">
+	<div class="bg-base-100 rounded-box border border-base-content/10 p-4 flex flex-col gap-1.5 overflow-x-auto">
 		<span class="text-[15px] font-bold mb-1">Minigame attempts</span>
-		<div class="grid grid-cols-[1fr_48px_48px_48px_96px] px-1 text-xs font-bold opacity-60">
+		<div class="grid grid-cols-[minmax(160px,1fr)_48px_48px_48px_96px] px-1 text-xs font-bold opacity-60">
 			<span>Scene</span>
 			<span class="text-center">Right</span>
 			<span class="text-center">Wrong</span>
@@ -325,7 +326,7 @@ templ MinigameAttempts(rows []MinigameAttemptRow) {
 }
 
 templ minigameAttemptRow(r MinigameAttemptRow) {
-	<div class="grid grid-cols-[1fr_48px_48px_48px_96px] items-center gap-2 py-1.5 px-1 border-t border-base-300 text-[13.5px]">
+	<div class="grid grid-cols-[minmax(160px,1fr)_48px_48px_48px_96px] items-center gap-2 py-1.5 px-1 border-t border-base-300 text-[13.5px]">
 		<div class="flex items-center gap-2 min-w-0">
 			<img src={ r.Scene.Image } alt="" class="w-5 h-[25px] rounded-sm shrink-0 object-cover object-[center_35%] [image-rendering:pixelated]"/>
 			<span class="truncate">{ r.Scene.Name }</span>
