@@ -88,8 +88,7 @@ Static showcase
     page or fragment doesn't load. Optional settings, read from the environment:
     - DEMO_BOOKING_URL: the scheduling page "Book a live demo" opens. Unset hides the buttons.
     - DEMO_DOWNLOAD_URL: where the landing page's game download points. Unset copies
-      public/downloads/soln.zip into dist/, which is too big for some static hosts
-      (Cloudflare Pages caps files at 25 MiB).
+      public/downloads/soln.zip into dist/ (about 55 MB, and an old build).
 
     Visitors can still try the editing features: creating a classroom, adding and
     removing students, and adding, editing and deleting questions are faked in the
@@ -100,20 +99,25 @@ Static showcase
     (demopath/): /classroom?classroom_id=1 is saved as /classroom/~classroom_id=1/. Any
     static file server can serve dist/, e.g. `cd dist && python3 -m http.server`.
 
-    Publishing it: .github/workflows/demo.yml builds the showcase and deploys it to
-    Cloudflare Pages on every push to main (and weekly, so the relative timestamps stay
-    fresh). It does nothing until the repository is set up:
+    Publishing it: .github/workflows/demo.yml builds the showcase and uploads it to the
+    droplet on every push to main (and weekly, so the relative timestamps stay fresh).
+    Caddy serves it at https://soln.165-232-164-7.sslip.io (deploy/showcase.caddy). The
+    workflow does nothing until the repository is set up:
     1. Put the game somewhere a link can point at, e.g. a GitHub release:
-       gh release create game-v1 public/downloads/soln.zip --title "Sol'n for Windows"
-    2. In Cloudflare, create a Pages project ("Direct Upload") and an API token with the
-       "Cloudflare Pages: Edit" permission.
+       gh release create game-v1 soln.zip --title "Sol'n for Windows"
+    2. On the droplet, as root: create /srv/soln and /srv/soln/releases owned by the
+       deploy user, append deploy/showcase.caddy to /etc/caddy/Caddyfile (back it up
+       first), then caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy.
+       Add a deploy-only SSH key to the deploy user's authorized_keys.
     3. In the GitHub repository's Settings → Secrets and variables → Actions, add the
-       secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, and the variables
-       CLOUDFLARE_PAGES_PROJECT (the project's name), DEMO_DOWNLOAD_URL (the release
-       asset's URL) and DEMO_BOOKING_URL (your scheduling page, e.g. Cal.com or Calendly).
-    The site is then at https://<project>.pages.dev, or on a custom domain set up in
-    Cloudflare. It has to be served from the root of the domain: every link in the
-    portal starts with "/".
+       secrets DEMO_SSH_KEY (that key's private half) and DEMO_SSH_KNOWN_HOSTS (the
+       droplet's known_hosts line), and the variables DEMO_SSH_HOST, DEMO_SSH_USER,
+       DEMO_DOWNLOAD_URL (the release asset's URL) and DEMO_BOOKING_URL (a scheduling
+       page or a mailto: link).
+    Each build lands in /srv/soln/releases/<timestamp> and /srv/soln/current points at
+    the newest; the last 5 are kept. To roll back, point current at an older one:
+    ln -sfn /srv/soln/releases/<older> /srv/soln/current. The site has to be served
+    from the root of its domain: every link in the portal starts with "/".
 
     The full stack below ("Deploying with HTTPS") is for a live demo for a particular
     client: the real portal and database, which the game can connect to.
