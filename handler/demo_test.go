@@ -56,6 +56,23 @@ func TestLandingDemoMode(t *testing.T) {
 		t.Error("demo landing page still links to /login")
 	}
 
+	if !strings.Contains(demoPage, "Pick a time") {
+		t.Error("demo landing page with a scheduling link doesn't say Pick a time")
+	}
+
+	// A mailto: booking link: the dialog offers an email instead of a calendar.
+	t.Setenv("DEMO_BOOKING_URL", "mailto:owner@example.com?subject=Sol'n%20demo")
+	InitDemo()
+	mailPage := render(t)
+	for _, want := range []string{`href="mailto:owner@example.com?subject=Sol&#39;n%20demo"`, "Email us", "fa-envelope"} {
+		if !strings.Contains(mailPage, want) {
+			t.Errorf("demo landing page with a mailto: booking link is missing %s", want)
+		}
+	}
+	if strings.Contains(mailPage, "Pick a time") {
+		t.Error("demo landing page with a mailto: booking link still says Pick a time")
+	}
+
 	// No booking URL configured: demo mode still works, just without the booking CTA.
 	t.Setenv("DEMO_BOOKING_URL", "")
 	InitDemo()
