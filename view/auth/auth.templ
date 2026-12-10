@@ -1,25 +1,30 @@
-package auth 
+package auth
 
 import (
 	"soln-teachermodule/view/layout"
-	// "soln-teachermodule/types"
+	"soln-teachermodule/view/ui"
 )
 
+// Login and Register sit in ui.BrandShell, the same frame as the landing page; the
+// forms themselves are swapped in place by htmx (hx-swap="outerHTML") when the server
+// answers with errors, so the frame lives outside them.
 templ Login(to string, registered bool) {
 	@layout.Base(layout.Page{Title: "Log In · Sol'n Teacher Portal"}) {
-		@LoginForm(LoginParams{}, LoginErrors{}, to, registered)
+		@ui.BrandShell() {
+			@LoginForm(LoginParams{}, LoginErrors{}, to, registered)
+		}
 	}
 }
 
 type LoginParams struct {
-	Username			string
-	Password			string
+	Username string
+	Password string
 }
 
 type LoginErrors struct {
-	Username			string
-	Password			string
-	InvalidCredentials	string
+	Username           string
+	Password           string
+	InvalidCredentials string
 }
 
 // to carries the path (if any) the teacher was redirected from by WithAuth, so a
@@ -27,98 +32,85 @@ type LoginErrors struct {
 // registered is set after a successful registration, to show a one-time success
 // message on the login page it redirects to (see FE-06).
 templ LoginForm(credentials LoginParams, errors LoginErrors, to string, registered bool) {
-	<form
-		hx-post="/login"
-		hx-swap="outerHTML"
-	>
-		<div class="flex justify-center mt-32">
-			<div class="max-w-md w-full bg-neutral py-10 px-8 rounded-xl">
-				<h1 class="text-center text-xl text-white">Sol'n Teacher Portal </h1>
-				<div class="divider before:bg-white after:bg-white my-[5px]"></div>
-				if registered {
-					<div role="alert" class="alert alert-success mb-4">
-						<span>Account created. You can now log in.</span>
-					</div>
-				}
-				<input type="hidden" name="to" value={ to }/>
-				<div class="w-full">
-					<label class="form-control w-full">
-						<div class="label">
-							<span class="label-text text-white">Username</span>
-						</div>
-						<input type="text" name="username" value={ credentials.Username } autocomplete="username" required placeholder="Type here" class="input input-bordered w-full"/>
-					</label>
-					<label class="form-control w-full">
-						<div class="label">
-							<span class="label-text text-white">Password</span>
-						</div>
-						<input type="password" name="password" autocomplete="current-password" required class="input input-bordered w-full"/>
-					</label>
-				</div>
-				if len(errors.InvalidCredentials) > 0 {
-					<div class="text-sm text-error">{errors.InvalidCredentials}</div>
-				}
-				<button type="submit" class="btn btn-secondary w-full text-white my-[10px]">Login <i class="fa-solid fa-arrow-right"></i></button>
-				<div class="divider text-white before:bg-white after:bg-white my-[5px]">OR</div>
-				<a href="/register" class="btn btn-outline w-full text-white mt-[10px] ">Register an Account </a>
-			</div>
+	<form hx-post="/login" hx-swap="outerHTML" class="flex flex-col gap-4">
+		<div>
+			<h1 class="text-xl font-bold">Log in to the teacher portal</h1>
+			<p class="text-sm opacity-70 mt-1">See how your classes are doing in the game.</p>
 		</div>
+		if registered {
+			<div role="alert" class="alert alert-success text-sm">
+				<i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+				<span>Account created. You can now log in.</span>
+			</div>
+		}
+		<input type="hidden" name="to" value={ to }/>
+		<label class="form-control w-full">
+			<div class="label pt-0"><span class="label-text font-semibold">Username</span></div>
+			<input type="text" name="username" value={ credentials.Username } autocomplete="username" required autofocus class="input input-bordered w-full"/>
+		</label>
+		<label class="form-control w-full">
+			<div class="label pt-0"><span class="label-text font-semibold">Password</span></div>
+			<input type="password" name="password" autocomplete="current-password" required class="input input-bordered w-full"/>
+		</label>
+		if len(errors.InvalidCredentials) > 0 {
+			<div role="alert" class="text-sm text-error flex items-center gap-2">
+				<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+				{ errors.InvalidCredentials }
+			</div>
+		}
+		<button type="submit" class="btn btn-primary w-full">Log in <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+		<p class="text-sm text-center opacity-80">
+			New to Sol'n? <a href="/register" class="link link-primary font-semibold">Create a teacher account</a>
+		</p>
 	</form>
 }
 
 type RegisterParams struct {
-	Username		string
-	Password		string
-	ConfirmPassword	string
+	Username        string
+	Password        string
+	ConfirmPassword string
 }
 
 type RegisterErrors struct {
-	RegisterErrors	string
+	RegisterErrors string
 }
 
 templ Register() {
 	@layout.Base(layout.Page{Title: "Register · Sol'n Teacher Portal"}) {
-		@RegisterForm(RegisterParams{}, RegisterErrors{})
+		@ui.BrandShell() {
+			@RegisterForm(RegisterParams{}, RegisterErrors{})
+		}
 	}
 }
 
 templ RegisterForm(credentials RegisterParams, errors RegisterErrors) {
-	<form
-		hx-post="/register"
-		hx-swap="outerHTML"
-	>
-		<div class="flex justify-center">
-			<div class="max-w-md w-full bg-neutral py-10 px-8 rounded-xl mt-32">
-				<h1 class="text-center text-xl text-white">Register a Teacher Account </h1>
-				<div class="divider before:bg-white after:bg-white my-[5px]"></div>
-				<div class="w-full">
-					<label class="form-control w-full">
-						<div class="label">
-							<span class="label-text text-white">Username</span>
-						</div>
-						<input type="text" name="username" value={ credentials.Username } autocomplete="username" required placeholder="Type here" class="input input-bordered w-full"/>
-					</label>
-					<label class="form-control w-full">
-						<div class="label">
-							<span class="label-text text-white">Password</span>
-						</div>
-						<div class="label pt-0">
-							<span class="label-text-alt text-white/70">At least 8 characters, with an uppercase letter, a lowercase letter, a number, and a special character.</span>
-						</div>
-						<input type="password" name="password" autocomplete="new-password" required class="input input-bordered w-full"/>
-					</label>
-					<label class="form-control w-full">
-						<div class="label">
-							<span class="label-text text-white">Confirm Password</span>
-						</div>
-						<input type="password" name="confirmPassword" autocomplete="new-password" required class="input input-bordered w-full"/>
-					</label>
-					if len(errors.RegisterErrors) > 0 {
-					<div class="text-sm text-error">{errors.RegisterErrors}</div>
-					}
-				</div>
-				<button type="submit" class="btn btn-secondary w-full text-white mt-4">Register Account <i class="fa-solid fa-arrow-right"></i></button>
-			</div>
+	<form hx-post="/register" hx-swap="outerHTML" class="flex flex-col gap-4">
+		<div>
+			<h1 class="text-xl font-bold">Create a teacher account</h1>
+			<p class="text-sm opacity-70 mt-1">Then add your students and follow their progress in the game.</p>
 		</div>
+		<label class="form-control w-full">
+			<div class="label pt-0"><span class="label-text font-semibold">Username</span></div>
+			<input type="text" name="username" value={ credentials.Username } autocomplete="username" required autofocus class="input input-bordered w-full"/>
+		</label>
+		<label class="form-control w-full">
+			<div class="label pt-0"><span class="label-text font-semibold">Password</span></div>
+			<input type="password" name="password" autocomplete="new-password" required aria-describedby="password-rules" class="input input-bordered w-full"/>
+			<div class="label pb-0"><span id="password-rules" class="label-text-alt opacity-70">At least 8 characters, with an uppercase letter, a lowercase letter, a number, and a special character.</span></div>
+		</label>
+		<label class="form-control w-full">
+			<div class="label pt-0"><span class="label-text font-semibold">Confirm password</span></div>
+			<input type="password" name="confirmPassword" autocomplete="new-password" required class="input input-bordered w-full"/>
+		</label>
+		if len(errors.RegisterErrors) > 0 {
+			<div role="alert" class="text-sm text-error flex items-center gap-2">
+				<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+				{ errors.RegisterErrors }
+			</div>
+		}
+		<button type="submit" class="btn btn-primary w-full">Create account <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+		<p class="text-sm text-center opacity-80">
+			Already have an account? <a href="/login" class="link link-primary font-semibold">Log in</a>
+		</p>
 	</form>
 }

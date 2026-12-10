@@ -1,7 +1,11 @@
 package errorpage
 
-import "soln-teachermodule/view/layout"
-import "strconv"
+import (
+	"strconv"
+
+	"soln-teachermodule/view/layout"
+	"soln-teachermodule/view/ui"
+)
 
 // Error renders a full styled page for a full-page navigation that hit an error -
 // previously these came back as unstyled http.Error plain text with no way back into
@@ -12,14 +16,12 @@ import "strconv"
 // caller instead of helping it.
 templ Error(code int, message string) {
 	@layout.Base(layout.Page{Title: strconv.Itoa(code) + " · Sol'n Teacher Portal"}) {
-		<div class="hero min-h-screen">
-			<div class="hero-content text-center">
-				<div class="max-w-md">
-					<h1 class="text-6xl font-bold">{ strconv.Itoa(code) }</h1>
-					<p class="py-6 text-xl">{ message }</p>
-					<a href="/home" class="btn btn-primary">Back to Home</a>
-				</div>
+		@ui.BrandShell() {
+			<div class="flex flex-col items-center text-center gap-3">
+				<p class="text-5xl font-bold text-primary">{ strconv.Itoa(code) }</p>
+				<h1 class="text-lg font-semibold">{ message }</h1>
+				<a href="/home" class="btn btn-primary mt-2">Go to the teacher portal</a>
 			</div>
-		</div>
+		}
 	}
 }

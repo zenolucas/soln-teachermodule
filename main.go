@@ -93,8 +93,12 @@ func newRouter() http.Handler {
 	// clients (the Godot game) send neither header and pass.
 	router.Use(http.NewCrossOriginProtection().Handler)
 
-	// handle static files in public folder
-	router.Handle("/*", http.StripPrefix("/", http.FileServer(http.FS(FS))))
+	// Static files. The embedded FS holds only public/, so this used to be mounted at
+	// "/*"; any unknown path then fell through to http.FileServer's plain-text
+	// "404 page not found". Now only /public/ is static, and every other unknown path
+	// gets the styled 404 below.
+	router.Handle("/public/*", http.FileServer(http.FS(FS)))
+	router.NotFound(handler.Make(handler.HandleNotFound))
 	router.Get("/", handler.Make(handler.HandleLandingIndex))
 	router.Get("/login", handler.Make(handler.HandleLoginIndex))
 	router.Post("/login", handler.Make(handler.HandleLoginCreate))
