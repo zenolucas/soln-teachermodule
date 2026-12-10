@@ -1,65 +1,74 @@
 package about
 
-import "soln-teachermodule/view/layout"
+import (
+	"soln-teachermodule/view/layout"
+	"soln-teachermodule/view/ui"
+)
 
-// Index holds the game-overview heroes Overview used to open with, before the classroom
-// page became the 3-card grid it is now (T1.2). Moved here verbatim except for type
-// scale: text-5xl headings become text-2xl and text-2xl body copy becomes text-sm, per
-// the design spec's token table (01 Tokens) - this page is reference material a teacher
-// visits occasionally, not the first thing they see on every login.
+// Index is the teacher's guide to the game: what students play, and where each part of
+// it shows up in the portal. It uses the portal's own page inset and card style, and the
+// same media as the landing page (public/images/showcase): short MP4 loops of the game
+// instead of the multi-megabyte GIFs, and current screenshots of the portal.
 templ Index(p layout.Page) {
 	@layout.Base(p) {
-		<div class="w-full min-h-full bg-base-300 justify-center gap-4 p-4">
-			<div class="hero bg-base-200">
-				<div class="hero-content flex-col lg:flex-row">
-					<div>
-						<h1 class="text-2xl font-bold">Welcome to the</h1>
-						<h1 class="text-2xl font-bold">Sol'n Teacher Portal</h1>
-						<p class="py-6 text-sm">
-							Sol’n is a pixel-based game designed to be a supplementary tool to teach Grade 6 students at Saint Louis University Basic Education School fundamental Math concepts, starting with fractions.
-							The game aims to enhance students' interest and deepen their understanding of the subject.
-						</p>
-						<p class="text-sm mt-8">
-							We thank you for taking the time to be a part of this project!
-						</p>
-					</div>
-					<img src="/public/images/bg/lighthouse.png" alt="" width="544" height="353" class="rounded-lg mb-8" />
+		<div class={ ui.PageBodyClass, "max-w-6xl" }>
+			@ui.PageHeader(ui.Header{Title: "About Sol'n", Subtitle: "How the game works, and where it shows up in the portal."})
+			<div class="bg-base-100 rounded-box border border-base-content/10 overflow-hidden grid lg:grid-cols-[1fr_1.1fr]">
+				<div class="p-6 flex flex-col gap-3 justify-center">
+					<p class="text-xs font-semibold uppercase tracking-wider text-primary">The game</p>
+					<h2 class="text-xl font-bold">A pixel-art adventure in fractions</h2>
+					<p class="text-sm opacity-80">
+						Sol'n is a game for Grade 6 students, made as a supplement to their maths lessons at Saint Louis University
+						Basic Education School. Students explore three worlds: the first is about adding fractions, the second about
+						subtracting them, and the third is a final boss on everything.
+					</p>
+					<p class="text-sm opacity-80">
+						While a student's computer is connected to the school network, each answer is recorded and appears in this portal.
+					</p>
 				</div>
+				<img src="/public/images/bg/lighthouse.png" alt="Sol'n: a pixel-art lighthouse on a rocky island" width="1024" height="576" class="w-full h-full object-cover bg-[#352b40] [image-rendering:pixelated]"/>
 			</div>
-			<div class="hero bg-base-200 mt-8">
-				<div class="hero-content flex-col lg:flex-row">
-					<div>
-						<h1 class="text-2xl font-bold">Fraction Minigames</h1>
-						<p class="py-6 text-sm">
-							Characters throughout the world present students with minigames related to fractions.
-							You can modify the questions inside these minigames in the minigames tab.
-						</p>
-					</div>
-					<img src="/public/images/bg/fraction-addition.gif" alt="" width="544" height="353" class="rounded-lg mb-8" />
-				</div>
+			<div class="grid gap-4 md:grid-cols-2">
+				@card("fa-puzzle-piece", "Fraction minigames", "Characters around the world ask students for help with fractions, some as plain sums and some as word problems. Students type in the answer.", "Change the questions under Minigames.") {
+					@clip("game-explore", "Gameplay: a character asks the student for help with a fraction problem")
+				}
+				@card("fa-crown", "Quizzes (boss levels)", "Worlds 1 and 2 each end with a boss: a multiple-choice quiz on what the student practised there. World 3 is one final quiz on everything.", "Edit the quiz questions under Minigames.") {
+					@clip("game-quiz", "Gameplay: a multiple-choice quiz question")
+				}
+				@card("fa-chart-simple", "Statistics", "Class averages, the score distribution, and each question's most common wrong answers, often with the mistake behind them.", "Open Statistics from a classroom, or from any minigame.") {
+					<img src="/public/images/showcase/portal-stats.webp" alt="A quiz's statistics page" width="1280" height="800" loading="lazy" class="w-full aspect-[16/10] object-cover object-left-top"/>
+				}
+				@card("fa-pen", "Your own questions", "Edit any scene's questions. A preview shows how each one will look in the game as you type.", "Students get the new questions the next time they play.") {
+					<img src="/public/images/showcase/portal-editor.webp" alt="The question editor with its in-game preview" width="1280" height="800" loading="lazy" class="w-full aspect-[16/10] object-cover object-right-top"/>
+				}
 			</div>
-			<div class="hero bg-base-200 mt-8">
-				<div class="hero-content flex-col lg:flex-row">
-					<div>
-						<h1 class="text-2xl font-bold">Quizzes (Boss Levels)</h1>
-						<p class="py-6 text-sm">
-							At the end of the world there is a boss level which simulates a multiple choice test. The game contains 3 boss levels (one in each world). You can edit the quiz questions in the Minigames tab.
-						</p>
-					</div>
-					<img src="/public/images/bg/quiz.gif" alt="" width="544" height="353" class="rounded-lg mb-8" />
-				</div>
-			</div>
-			<div class="hero bg-base-200 mt-8">
-				<div class="hero-content flex-col lg:flex-row">
-					<div>
-						<h1 class="text-2xl font-bold">View Statistics</h1>
-						<p class="py-6 text-sm">
-							When the student is connected to the network, their responses are recorded and can be viewed as statistics in the Minigames tab.
-						</p>
-					</div>
-					<img src="/public/images/bg/statistics.png" alt="" width="544" height="353" class="rounded-lg mb-8" />
-				</div>
-			</div>
+			<p class="text-sm opacity-70 text-center py-2">Thank you for taking part in this project.</p>
 		</div>
 	}
+}
+
+// card is one feature on the About page: media on top, then an icon, a title, what it
+// is, and a hint for where to find it in the portal.
+templ card(icon, title, body, hint string) {
+	<div class="bg-base-100 rounded-box border border-base-content/10 overflow-hidden flex flex-col">
+		<div class="border-b border-base-content/10">
+			{ children... }
+		</div>
+		<div class="p-5 flex flex-col gap-2">
+			<h2 class="text-base font-bold flex items-center gap-2">
+				<i class={ "fa-solid", icon, "text-primary w-5" } aria-hidden="true"></i>
+				{ title }
+			</h2>
+			<p class="text-sm opacity-80">{ body }</p>
+			<p class="text-xs text-neutral">{ hint }</p>
+		</div>
+	</div>
+}
+
+// clip is a short, silent, looping gameplay video; with reduced motion, it's a still.
+templ clip(name, label string) {
+	<video autoplay muted loop playsinline preload="metadata" poster={ "/public/images/showcase/" + name + ".webp" } aria-label={ label } class="w-full aspect-[16/10] object-cover bg-black motion-reduce:hidden">
+		<source src={ "/public/images/showcase/" + name + ".mp4" } type="video/mp4"/>
+	</video>
+	<img src={ "/public/images/showcase/" + name + ".webp" } alt={ label } loading="lazy" class="hidden motion-reduce:block w-full aspect-[16/10] object-cover"/>
 }

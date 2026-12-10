@@ -10,7 +10,7 @@ templ DemoBanner(d Demo) {
 	<div class="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-[13px] bg-info/15 border-b border-info/30">
 		<i class="fa-solid fa-flask text-info max-sm:hidden" aria-hidden="true"></i>
 		<!-- One line on a phone: the second sentence only shows from sm up (DEC-28). -->
-		<span><span class="font-semibold">Demo with sample data.</span><span class="max-sm:hidden"> Your edits only last while this tab is open.</span></span>
+		<span><span class="font-semibold">Demo with sample data.</span><span class="max-sm:hidden">{ " " }Your edits only last while this tab is open.</span></span>
 		<button type="button" data-demo-reset class="link link-hover opacity-80"><span class="max-sm:hidden">Reset demo</span><span class="sm:hidden">Reset</span></button>
 		if d.ShowBooking() {
 			<button type="button" data-modal-open={ BookDemoDialogID } class="btn btn-primary btn-xs ml-auto">
