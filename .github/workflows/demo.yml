@@ -1,8 +1,8 @@
 name: Static showcase
 
-# Builds the static showcase (export.go) and publishes it to Cloudflare Pages. It's
-# skipped until the repo is set up for it: the CLOUDFLARE_PAGES_PROJECT variable plus the
-# secrets below (see the README's "Static showcase").
+# Builds the static showcase (export.go) and uploads it to the droplet, where Caddy serves
+# it (deploy/showcase.caddy). It's skipped until the repo is set up for it: the DEMO_SSH_HOST
+# variable plus the secrets below (see the README's "Static showcase").
 #
 # Weekly as well as on every push: the showcase data's timestamps are relative to the day
 # it's exported, so a rebuild keeps "Recent activity" looking recent.
@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ vars.CLOUDFLARE_PAGES_PROJECT != '' }}
+    if: ${{ vars.DEMO_SSH_HOST != '' }}
     runs-on: ubuntu-latest
     services:
       mariadb:
@@ -54,8 +54,8 @@ jobs:
       - name: Generate templ files
         run: go run github.com/a-h/templ/cmd/templ@v0.3.819 generate view
 
-      # Without a download link the export copies the ~55MB soln.zip into dist/, and
-      # Cloudflare Pages rejects files over 25MiB.
+      # Without a download link the export copies the ~55MB soln.zip from the repo into
+      # dist/, which is the old 2024 build; the release asset is the one to offer.
       - name: Check the download link is set
         if: ${{ vars.DEMO_DOWNLOAD_URL == '' }}
         run: |
@@ -69,9 +69,24 @@ jobs:
           DEMO_DOWNLOAD_URL: ${{ vars.DEMO_DOWNLOAD_URL }}
         run: go run . export-demo -out dist
 
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=main
+      # Each build goes to its own folder and /srv/soln/current is switched to it in one
+      # step, so visitors never see a half-uploaded site. The last 5 builds are kept:
+      # roll back with ln -sfn /srv/soln/releases/<older> /srv/soln/current.
+      - name: Deploy to the droplet
+        env:
+          SSH_KEY: ${{ secrets.DEMO_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.DEMO_SSH_KNOWN_HOSTS }}
+          SSH_TARGET: ${{ vars.DEMO_SSH_USER }}@${{ vars.DEMO_SSH_HOST }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          # Pinned from a secret rather than ssh-keyscan, which trusts whatever answers.
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+          release="$(date -u +%Y%m%d%H%M%S)"
+          rsync -a --delete --chmod=D755,F644 dist/ "$SSH_TARGET:/srv/soln/releases/$release/"
+          ssh "$SSH_TARGET" "set -e
+            ln -sfn /srv/soln/releases/$release /srv/soln/current
+            cd /srv/soln/releases && ls -1 | sort | head -n -5 | xargs -r rm -rf"
