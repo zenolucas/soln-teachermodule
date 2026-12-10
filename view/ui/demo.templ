@@ -42,10 +42,17 @@ templ BookDemoDialog(d Demo) {
 			</ul>
 			<div class="flex justify-end gap-2 mt-5">
 				<button type="button" class="btn" data-modal-close>Not now</button>
-				<a href={ templ.URL(d.BookingURL) } target="_blank" rel="noopener" class="btn btn-primary">
-					<i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-					Pick a time
-				</a>
+				if d.BookingByEmail() {
+					<a href={ templ.URL(d.BookingURL) } class="btn btn-primary">
+						<i class="fa-solid fa-envelope" aria-hidden="true"></i>
+						Email us
+					</a>
+				} else {
+					<a href={ templ.URL(d.BookingURL) } target="_blank" rel="noopener" class="btn btn-primary">
+						<i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+						Pick a time
+					</a>
+				}
 			</div>
 		</div>
 		<form method="dialog" class="modal-backdrop"><button>close</button></form>
