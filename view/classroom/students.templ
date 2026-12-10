@@ -16,12 +16,12 @@ import "strings"
 // imports this package).
 templ StudentsPage(p layout.Page, room types.Classroom, filter, sortKey, search string) {
 	@layout.Base(p) {
-		<div class="w-full min-h-full bg-base-300 justify-center gap-4 overflow-x-auto">
-			@ui.PageHeader(ui.Header{Crumbs: classroomCrumbs(room), Title: "Students"}) {
+		<div class={ ui.PageBodyClass }>
+			@ui.PageHeader(ui.Header{Crumbs: classroomCrumbs(room, "Students"), Title: "Students"}) {
 				<span class="text-[15px] opacity-60 mr-2"><span id="enrolled-count">…</span> enrolled</span>
 				<button type="button" class="btn btn-primary btn-sm" data-modal-open="modal_add_students">Add students</button>
 			}
-			<div class="px-4 pb-4 flex flex-col gap-3">
+			<div class="flex flex-col gap-3">
 				<!-- get unenrolled students for add students - innerHTML (the default), not
 				     outerHTML: #getunenrolledstudents is now a plain div (T2.4b), not a row
 				     wrapper, and UnenrolledRows' response doesn't re-declare that id. An
@@ -75,7 +75,7 @@ templ StudentsPage(p layout.Page, room types.Classroom, filter, sortKey, search 
 					</div>
 				</div>
 			</div>
-			@AddStudentsForm(room.ClassroomID, room.Section)
+			@AddStudentsForm(room.ClassroomID, ui.ClassroomTitle(room.ClassroomName, room.Section))
 		</div>
 	}
 }
@@ -222,18 +222,15 @@ templ studentRow(classroomID, sortKey string, s types.StudentInsight) {
 			if len(s.Flags) == 0 {
 				<span class="text-xs opacity-60">—</span>
 			} else {
-				for _, f := range s.Flags {
-					<span class="flex items-center gap-1.5 px-2 py-0.5 rounded-box bg-error/15 text-[11.5px] font-semibold whitespace-nowrap">
-						<span class="w-[6px] h-[6px] rounded-full bg-error"></span>
-						{ flagLabel(f.Kind) }
-					</span>
+				for _, g := range ui.GroupFlags(s.Flags) {
+					@ui.FlagChip(flagLabel(g.Kind), g.Count)
 				}
 			}
 		</div>
 		<div class="flex justify-end items-center gap-2">
 			<!-- DEC-19: carries the current sort, so the student page can order
 			     Previous/Next by the same key the teacher was browsing with. -->
-			<a href={ templ.URL(fmt.Sprintf("/student/score?userID=%s&classroomID=%s&sort=%s", s.UserID, classroomID, sortKey)) } class="btn btn-primary btn-sm">View scores</a>
+			<a href={ templ.URL(fmt.Sprintf("/student/score?userID=%s&classroomID=%s&sort=%s", s.UserID, classroomID, sortKey)) } class="btn btn-ghost btn-sm text-primary">View scores <i class="fa-solid fa-chevron-right text-[10px]" aria-hidden="true"></i></a>
 			<div class="dropdown dropdown-end">
 				<div tabindex="0" role="button" aria-label="More actions" class="btn btn-sm btn-ghost">
 					<i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>

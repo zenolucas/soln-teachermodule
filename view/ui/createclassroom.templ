@@ -33,7 +33,7 @@ templ CreateClassForm(data CreateParams, errors CreateErrors) {
      modal stays open instead of silently closing on the client with the teacher's
      input discarded (FE-02); see solnOpenPendingModals in public/js/index.js. -->
 <dialog id="create-classroom-modal" class="modal" data-autoopen={ fmt.Sprint(errors.hasAny()) }>
-	<div class="modal-box w-[500px]">
+	<div class="modal-box w-11/12 max-w-[500px]">
 		<div class="flex items-center">
 			<span class="flex-1 text-lg font-bold">New classroom</span>
 			<button type="button" data-modal-close aria-label="Close" class="opacity-60 hover:opacity-100">

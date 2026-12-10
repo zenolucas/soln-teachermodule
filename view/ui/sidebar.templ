@@ -65,17 +65,8 @@ templ Sidebar(active string, classroomID string, teacherName string, demo Demo) 
 				<i class="fa-solid fa-plus" aria-hidden="true"></i>
 			</button>
 		</nav>
-		if demo.ShowBooking() {
-			<div class="shrink-0 px-2.5 pb-3 group-data-[sidebar=collapsed]/shell:flex group-data-[sidebar=collapsed]/shell:justify-center group-data-[sidebar=collapsed]/shell:px-0">
-				<button type="button" data-modal-open={ BookDemoDialogID } aria-label="Book a live demo" data-tip="Book a live demo"
-					class="btn btn-primary btn-sm w-full group-data-[sidebar=collapsed]/shell:w-10 group-data-[sidebar=collapsed]/shell:h-10 group-data-[sidebar=collapsed]/shell:p-0 group-data-[sidebar=collapsed]/shell:tooltip group-data-[sidebar=collapsed]/shell:tooltip-right">
-					<i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-					<span class="group-data-[sidebar=collapsed]/shell:hidden">Book a live demo</span>
-				</button>
-			</div>
-		}
 		<div class="shrink-0 flex items-center gap-2.5 px-4 py-3 group-data-[sidebar=collapsed]/shell:flex-col group-data-[sidebar=collapsed]/shell:gap-3 group-data-[sidebar=collapsed]/shell:px-0 border-t border-polar1">
-			<img src="/public/images/bg/sample_user.png" alt="" class="w-[34px] h-[34px] shrink-0 rounded-full object-cover bg-base-100" />
+			<span class="w-[34px] h-[34px] shrink-0 rounded-full bg-primary text-primary-content flex items-center justify-center text-[13px] font-bold" aria-hidden="true">{ Monogram(teacherName) }</span>
 			<div class="flex-1 min-w-0 flex flex-col leading-[1.25] group-data-[sidebar=collapsed]/shell:hidden">
 				<span class="text-[13.5px] font-semibold text-base-100 truncate">{ teacherName }</span>
 				<span class="text-[11.5px] opacity-70">Teacher</span>

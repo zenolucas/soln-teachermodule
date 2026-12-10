@@ -14,7 +14,7 @@ templ AddStudentsForm(classroomID string, section string) {
 	     student list scrolls inside its own flex-1 region instead of pushing the
 	     action row past the bottom of the viewport, which is what the checkbox-hack
 	     version did (see FE-43). -->
-	<div class="modal-box w-[540px] h-[600px] flex flex-col">
+	<div class="modal-box w-11/12 max-w-[540px] h-[min(600px,85dvh)] flex flex-col">
 		<div class="flex items-center">
 			<span class="flex-1 text-lg font-bold">Add students to { section }</span>
 			<button type="button" data-modal-close aria-label="Close" class="opacity-60 hover:opacity-100">
@@ -39,7 +39,9 @@ templ AddStudentsForm(classroomID string, section string) {
 				       own hidden classroomID input in its "Remove from class" form - with
 				       19+ students that's 19+ duplicate params on every search request.
 				       "closest form" scopes it to just this form's own hidden field. -->
-				<input type="search" placeholder="Search by name"
+				<!-- autofocus: showModal() focuses the dialog's first focusable element
+				     otherwise, which drew a focus ring around the close button. -->
+				<input type="search" placeholder="Search by name" autofocus
 					hx-get="/unenrolledstudents" hx-trigger="input changed delay:300ms" hx-include="closest form" hx-target="#getunenrolledstudents" hx-swap="innerHTML"
 					name="q" class="input input-bordered input-sm w-full pl-8" />
 			</div>

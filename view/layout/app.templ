@@ -87,14 +87,18 @@ templ Base(p Page) {
 	</script>
 	if p.Shell {
 	<!-- The daisyUI drawer + navbar (FE-10, FE-11, D4) are gone - the sidebar is
-	     always visible at this size, since mobile is out of scope (DEC-1). -->
+	     always visible, as a rail on small screens (DEC-1, DEC-28). -->
 	<div class="flex h-screen">
 		@ui.Sidebar(p.Active, p.ClassroomID, p.Teacher.DisplayName, p.Demo)
-		<main class="flex-1 min-w-0 overflow-y-auto bg-base-300">
+		<!-- The demo banner sits outside the scrolling area, so a full-height pane inside
+		     a page (the question drawer) is exactly the height left under it. -->
+		<main class="flex-1 min-w-0 flex flex-col bg-base-300">
 			if p.Demo.Enabled {
 			@ui.DemoBanner(p.Demo)
 			}
-			{ children... }
+			<div id="page-scroll" class="flex-1 min-h-0 overflow-y-auto">
+				{ children... }
+			</div>
 		</main>
 	</div>
 	<!-- Rendered once here, not by each page, so the sidebar "+" and the /home empty

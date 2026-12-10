@@ -134,3 +134,32 @@ func TestRelTime(t *testing.T) {
 		t.Errorf("RelTime(now, now-8d) = %q, want %q", got, want)
 	}
 }
+
+func TestClassroomTitle(t *testing.T) {
+	for _, c := range []struct{ name, section, want string }{
+		{"St. Joseph", "Grade 6", "St. Joseph · Grade 6"},
+		{"St. Joseph", " ", "St. Joseph"},
+		{"", "Grade 6", "Grade 6"},
+	} {
+		if got := ClassroomTitle(c.name, c.section); got != c.want {
+			t.Errorf("ClassroomTitle(%q, %q) = %q, want %q", c.name, c.section, got, c.want)
+		}
+	}
+}
+
+func TestPlural(t *testing.T) {
+	if got := Plural(1, "scene", "scenes"); got != "1 scene" {
+		t.Errorf("Plural(1) = %q", got)
+	}
+	if got := Plural(6, "scene", "scenes"); got != "6 scenes" {
+		t.Errorf("Plural(6) = %q", got)
+	}
+}
+
+func TestMonogram(t *testing.T) {
+	for in, want := range map[string]string{"Clarissa Reyes": "CR", "clarissa": "C", "  ": "?", "Ana de la Cruz": "AC"} {
+		if got := Monogram(in); got != want {
+			t.Errorf("Monogram(%q) = %q, want %q", in, got, want)
+		}
+	}
+}

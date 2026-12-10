@@ -26,8 +26,11 @@ func demoQuizRows(scene types.Scene) []QuizRow {
 // which World it belongs to.
 templ Fractions(p layout.Page, classroomID string, classroomName string, scene types.Scene, world types.World) {
 @layout.Base(p) {
-<div class="flex">
-     <div class="flex-1 min-w-0">
+<!-- Two panes, each scrolling on its own: the question list, and the drawer, which is
+     exactly as tall as the space under the demo banner. On a phone the drawer covers
+     the whole screen instead (DEC-28). -->
+<div class="h-full flex">
+     <div class={ "flex-1 min-w-0 overflow-y-auto", ui.PageBodyClass }>
           @ui.PageHeader(ui.Header{
                Crumbs: []ui.Crumb{
                     {Label: classroomName, Href: "/classroom?classroom_id=" + classroomID},
@@ -47,7 +50,7 @@ templ Fractions(p layout.Page, classroomID string, classroomName string, scene t
                     hx-swap="innerHTML"
                >+ Add question</button>
           }
-          <div class="px-4 pb-4">
+          <div>
                <div class="bg-base-100 rounded-box border border-base-content/10 overflow-hidden">
                     <div
                          id="question-rows"
@@ -59,7 +62,7 @@ templ Fractions(p layout.Page, classroomID string, classroomName string, scene t
                </div>
           </div>
      </div>
-     <aside id="question-drawer" hidden class="w-[392px] shrink-0 sticky top-0 h-screen overflow-y-auto bg-base-100 border-l border-base-content/10"></aside>
+     <aside id="question-drawer" hidden class="w-[392px] shrink-0 h-full overflow-y-auto bg-base-100 border-l border-base-content/10 max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:h-[100dvh] max-md:border-l-0"></aside>
      if p.Demo.Enabled {
      <template id="demo-question-row">@FractionRows(demoFractionRows(scene), 0, false)</template>
      }
@@ -72,8 +75,11 @@ templ Fractions(p layout.Page, classroomID string, classroomName string, scene t
 // FractionDrawer's worded bool).
 templ Worded(p layout.Page, classroomID string, classroomName string, scene types.Scene, world types.World) {
 @layout.Base(p) {
-<div class="flex">
-     <div class="flex-1 min-w-0">
+<!-- Two panes, each scrolling on its own: the question list, and the drawer, which is
+     exactly as tall as the space under the demo banner. On a phone the drawer covers
+     the whole screen instead (DEC-28). -->
+<div class="h-full flex">
+     <div class={ "flex-1 min-w-0 overflow-y-auto", ui.PageBodyClass }>
           @ui.PageHeader(ui.Header{
                Crumbs: []ui.Crumb{
                     {Label: classroomName, Href: "/classroom?classroom_id=" + classroomID},
@@ -93,7 +99,7 @@ templ Worded(p layout.Page, classroomID string, classroomName string, scene type
                     hx-swap="innerHTML"
                >+ Add question</button>
           }
-          <div class="px-4 pb-4">
+          <div>
                <div class="bg-base-100 rounded-box border border-base-content/10 overflow-hidden">
                     <div
                          id="question-rows"
@@ -105,7 +111,7 @@ templ Worded(p layout.Page, classroomID string, classroomName string, scene type
                </div>
           </div>
      </div>
-     <aside id="question-drawer" hidden class="w-[392px] shrink-0 sticky top-0 h-screen overflow-y-auto bg-base-100 border-l border-base-content/10"></aside>
+     <aside id="question-drawer" hidden class="w-[392px] shrink-0 h-full overflow-y-auto bg-base-100 border-l border-base-content/10 max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:h-[100dvh] max-md:border-l-0"></aside>
      if p.Demo.Enabled {
      <template id="demo-question-row">@FractionRows(demoFractionRows(scene), 0, true)</template>
      }
@@ -117,8 +123,11 @@ templ Worded(p layout.Page, classroomID string, classroomName string, scene type
 // QuizDrawer instead of FractionRows/FractionDrawer.
 templ Quiz(p layout.Page, classroomID string, classroomName string, scene types.Scene, world types.World) {
 @layout.Base(p) {
-<div class="flex">
-     <div class="flex-1 min-w-0">
+<!-- Two panes, each scrolling on its own: the question list, and the drawer, which is
+     exactly as tall as the space under the demo banner. On a phone the drawer covers
+     the whole screen instead (DEC-28). -->
+<div class="h-full flex">
+     <div class={ "flex-1 min-w-0 overflow-y-auto", ui.PageBodyClass }>
           @ui.PageHeader(ui.Header{
                Crumbs: []ui.Crumb{
                     {Label: classroomName, Href: "/classroom?classroom_id=" + classroomID},
@@ -138,7 +147,7 @@ templ Quiz(p layout.Page, classroomID string, classroomName string, scene types.
                     hx-swap="innerHTML"
                >+ Add question</button>
           }
-          <div class="px-4 pb-4">
+          <div>
                <div class="bg-base-100 rounded-box border border-base-content/10 overflow-hidden">
                     <div
                          id="question-rows"
@@ -150,7 +159,7 @@ templ Quiz(p layout.Page, classroomID string, classroomName string, scene types.
                </div>
           </div>
      </div>
-     <aside id="question-drawer" hidden class="w-[392px] shrink-0 sticky top-0 h-screen overflow-y-auto bg-base-100 border-l border-base-content/10"></aside>
+     <aside id="question-drawer" hidden class="w-[392px] shrink-0 h-full overflow-y-auto bg-base-100 border-l border-base-content/10 max-md:fixed max-md:inset-0 max-md:z-40 max-md:w-full max-md:h-[100dvh] max-md:border-l-0"></aside>
      if p.Demo.Enabled {
      <template id="demo-question-row">@QuizRows(demoQuizRows(scene))</template>
      }
