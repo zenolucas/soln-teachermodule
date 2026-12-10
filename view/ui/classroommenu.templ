@@ -32,7 +32,7 @@ templ ClassroomMenu(rooms []types.Classroom, openID string, active string, flagg
 				<a href={ templ.URL(fmt.Sprintf("/classroom?classroom_id=%s", room.ClassroomID)) }
 					class="h-[38px] flex items-center gap-3 px-3 rounded text-sm">
 					<i class="fa-solid fa-users w-[18px] text-center text-accent text-[13px]" aria-hidden="true"></i>
-					<span class="flex-1 truncate">{ room.ClassroomName } – { room.Section }</span>
+					<span class="flex-1 truncate">{ ClassroomTitle(room.ClassroomName, room.Section) }</span>
 					if n := flagged[room.ClassroomID]; n > 0 {
 						<span class="min-w-[18px] h-[18px] px-1.5 rounded-full bg-error text-white text-[11px] font-bold flex items-center justify-center">
 							{ strconv.Itoa(n) }

@@ -150,7 +150,7 @@ func renderQuizStatisticsPage(w http.ResponseWriter, r *http.Request, page layou
 
 	h := ui.Header{
 		Crumbs: []ui.Crumb{
-			{Label: classroom.ClassroomName, Href: fmt.Sprintf("/classroom?classroom_id=%s", classroomIDStr)},
+			{Label: ui.ClassroomTitle(classroom.ClassroomName, classroom.Section), Href: fmt.Sprintf("/classroom?classroom_id=%s", classroomIDStr)},
 			{Label: "Statistics"},
 		},
 		Title:    scene.Name,
@@ -282,7 +282,7 @@ func renderFractionStatisticsPage(w http.ResponseWriter, r *http.Request, page l
 
 	h := ui.Header{
 		Crumbs: []ui.Crumb{
-			{Label: classroom.ClassroomName, Href: fmt.Sprintf("/classroom?classroom_id=%s", classroomIDStr)},
+			{Label: ui.ClassroomTitle(classroom.ClassroomName, classroom.Section), Href: fmt.Sprintf("/classroom?classroom_id=%s", classroomIDStr)},
 			{Label: "Statistics"},
 		},
 		Title:    scene.Name,

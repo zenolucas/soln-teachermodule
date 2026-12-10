@@ -294,3 +294,14 @@ func TestValidateQuizForm(t *testing.T) {
 		})
 	}
 }
+
+func TestStarterFraction(t *testing.T) {
+	add := starterFraction(1) // Saisai Moving Rocks: addition
+	if add.Fraction1_Numerator != 1 || add.Fraction1_Denominator != 4 || add.Fraction2_Numerator != 2 || add.Fraction2_Denominator != 4 {
+		t.Errorf("addition starter = %+v, want 1/4 + 2/4", add)
+	}
+	sub := starterFraction(6) // Waterlogged Room 1: subtraction
+	if sub.Fraction1_Numerator != 3 || sub.Fraction2_Numerator != 1 {
+		t.Errorf("subtraction starter = %+v, want 3/4 - 1/4", sub)
+	}
+}

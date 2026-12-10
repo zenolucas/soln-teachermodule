@@ -34,7 +34,7 @@ func HandleQuestionNew(w http.ResponseWriter, r *http.Request) error {
 
 	switch minigameKinds[strconv.Itoa(minigameID)] {
 	case kindFractions, kindWorded:
-		data, err := buildFractionDrawerData(r.Context(), minigameID, classroomID, 0, types.FractionQuestion{}, nil)
+		data, err := buildFractionDrawerData(r.Context(), minigameID, classroomID, 0, starterFraction(minigameID), nil)
 		if err != nil {
 			return err
 		}
@@ -343,4 +343,15 @@ func validateQuizForm(vals url.Values, isNew bool) (types.MultipleChoiceQuestion
 	}
 
 	return q, errs
+}
+
+// starterFraction is what a new fraction or worded question opens with: a small valid
+// problem for the scene's operation (1/4 + 2/4, or 3/4 - 1/4), so the answer and the
+// in-game preview show something sensible straight away. It used to open at 0/0, which
+// previewed as "What is 0/0 + 0/0?" with no answer.
+func starterFraction(minigameID int) types.FractionQuestion {
+	if scene, ok := types.SceneByID(minigameID); ok && (scene.Op == "−" || scene.Op == "-") {
+		return types.FractionQuestion{Fraction1_Numerator: 3, Fraction1_Denominator: 4, Fraction2_Numerator: 1, Fraction2_Denominator: 4}
+	}
+	return types.FractionQuestion{Fraction1_Numerator: 1, Fraction1_Denominator: 4, Fraction2_Numerator: 2, Fraction2_Denominator: 4}
 }

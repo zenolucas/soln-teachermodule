@@ -15,10 +15,10 @@ import (
 // as Home's Needs attention, sliced to 4 by the handler.
 templ Overview(p layout.Page, room types.Classroom, sum types.ClassroomSummary, scenes map[int]types.SceneSummary, struggling []types.StudentInsight) {
 	@layout.Base(p) {
-		<div class="w-full min-h-full bg-base-300 flex flex-col gap-4 p-4 overflow-x-auto">
+		<div class={ ui.PageBodyClass }>
 			@ui.PageHeader(ui.Header{
-				Crumbs:   classroomCrumbs(room),
-				Title:    fmt.Sprintf("%s — Section %s", room.ClassroomName, room.Section),
+				Crumbs:   classroomCrumbs(room, "Overview"),
+				Title:    ui.ClassroomTitle(room.ClassroomName, room.Section),
 				Subtitle: room.Description,
 			}) {
 				<!-- The modal itself only exists on the Students page (T2.4b) - this links

@@ -10,6 +10,7 @@ import (
 	"soln-teachermodule/types"
 	"soln-teachermodule/util"
 	"soln-teachermodule/view/minigame"
+	"soln-teachermodule/view/ui"
 	"strconv"
 )
 
@@ -55,11 +56,11 @@ func HandleMinigameIndex(w http.ResponseWriter, r *http.Request) error {
 
 	switch minigameKinds[minigameIDStr] {
 	case kindFractions:
-		return render(w, r, minigame.Fractions(page, classroomIDStr, classroom.ClassroomName, scene, worldForScene(minigameID)))
+		return render(w, r, minigame.Fractions(page, classroomIDStr, ui.ClassroomTitle(classroom.ClassroomName, classroom.Section), scene, worldForScene(minigameID)))
 	case kindWorded:
-		return render(w, r, minigame.Worded(page, classroomIDStr, classroom.ClassroomName, scene, worldForScene(minigameID)))
+		return render(w, r, minigame.Worded(page, classroomIDStr, ui.ClassroomTitle(classroom.ClassroomName, classroom.Section), scene, worldForScene(minigameID)))
 	case kindQuiz:
-		return render(w, r, minigame.Quiz(page, classroomIDStr, classroom.ClassroomName, scene, worldForScene(minigameID)))
+		return render(w, r, minigame.Quiz(page, classroomIDStr, ui.ClassroomTitle(classroom.ClassroomName, classroom.Section), scene, worldForScene(minigameID)))
 	default:
 		renderErrorPage(w, r, http.StatusBadRequest, "That minigame doesn't exist.")
 		return errors.New("bad request")

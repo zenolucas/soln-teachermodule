@@ -1,0 +1,15 @@
+package ui
+
+import "fmt"
+
+// FlagChip is one "needs attention" chip: a red dot, the label, and "×2" when more
+// than one scene raised the same flag (see GroupFlags).
+templ FlagChip(label string, count int) {
+	<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-box bg-error/15 text-[11.5px] font-semibold text-base-content whitespace-nowrap">
+		<span class="w-[6px] h-[6px] rounded-full bg-error"></span>
+		{ label }
+		if count > 1 {
+			<span class="opacity-60">{ fmt.Sprintf("×%d", count) }</span>
+		}
+	</span>
+}

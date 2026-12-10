@@ -38,30 +38,39 @@ templ Crumbs(crumbs []Crumb) {
 // PageHeader is the shared header for every classroom-scoped page (see DEC-14 and 01
 // §Shell "Page header pattern"): a breadcrumb trail, an optional scene sprite, the
 // title with its badges, and a children... slot on the right for page actions (e.g.
-// "Add students", "+ Add question").
+// "Add students", "+ Add question"). It carries no padding of its own: every page wraps
+// its content in PageBody, so all pages share one inset. On a narrow screen the actions
+// wrap under the title instead of squeezing it (DEC-28).
 templ PageHeader(h Header) {
-	<div class="px-4 pt-4">
+	<div class="flex flex-col gap-1.5">
 		if len(h.Crumbs) > 0 {
 			@Crumbs(h.Crumbs)
 		}
-		<div class="flex items-center gap-3 mt-1">
-			if h.Sprite != "" {
-				<img src={ h.Sprite } alt="" class="w-10 h-[49px] object-cover object-[center_35%] [image-rendering:pixelated] rounded-box" />
-			}
-			<div class="flex-1 min-w-0">
-				<div class="flex items-center gap-2">
-					<h1 class="text-2xl font-bold">{ h.Title }</h1>
-					for _, b := range h.Badges {
-						<span class="bg-base-300 text-xs font-semibold px-2 rounded-box">{ b }</span>
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-3">
+			<div class="flex items-center gap-3 flex-1 basis-64 min-w-0">
+				if h.Sprite != "" {
+					<img src={ h.Sprite } alt="" class="w-10 h-[49px] shrink-0 object-cover object-[center_35%] [image-rendering:pixelated] rounded-box" />
+				}
+				<div class="min-w-0 flex flex-col gap-1">
+					<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+						<h1 class="text-xl sm:text-2xl font-bold leading-tight">{ h.Title }</h1>
+						for _, b := range h.Badges {
+							<span class="px-2 py-0.5 rounded-box bg-base-100 border border-base-content/10 text-xs font-semibold whitespace-nowrap">{ b }</span>
+						}
+					</div>
+					if h.Subtitle != "" {
+						<p class="text-sm opacity-70">{ h.Subtitle }</p>
 					}
 				</div>
-				if h.Subtitle != "" {
-					<p class="text-sm opacity-70">{ h.Subtitle }</p>
-				}
 			</div>
-			<div class="flex items-center gap-2 shrink-0">
+			<div class="flex flex-wrap items-center gap-2">
 				{ children... }
 			</div>
 		</div>
 	</div>
 }
+
+// PageBodyClass is the one content wrapper class every Shell page uses, so the inset
+// and the gap between blocks are the same everywhere (PageHeader has no padding of
+// its own).
+const PageBodyClass = "w-full min-h-full flex flex-col gap-4 p-4 lg:p-6"

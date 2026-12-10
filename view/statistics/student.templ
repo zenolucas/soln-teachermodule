@@ -72,10 +72,10 @@ func tileBadgeIcon(state string) string {
 // on the nav buttons and, eventually, "View scores" links back on the Students page).
 templ StudentPage(p layout.Page, classroomID string, room types.Classroom, ins types.StudentInsight, journey []types.JourneyTile, finished int, prevID, nextID, sortKey string, attempts []MinigameAttemptRow) {
 	@layout.Base(p) {
-		<div class="w-full min-h-full bg-base-300 flex flex-col gap-4 p-4">
+		<div class={ ui.PageBodyClass }>
 			<div class="flex flex-col gap-2.5">
 				@ui.Crumbs([]ui.Crumb{
-					{Label: room.ClassroomName, Href: fmt.Sprintf("/classroom?classroom_id=%s", classroomID)},
+					{Label: ui.ClassroomTitle(room.ClassroomName, room.Section), Href: fmt.Sprintf("/classroom?classroom_id=%s", classroomID)},
 					{Label: "Students", Href: fmt.Sprintf("/classroom/students?classroom_id=%s", classroomID)},
 					{Label: fmt.Sprintf("%s %s", ins.Firstname, ins.Lastname)},
 				})
@@ -93,11 +93,8 @@ templ StudentPage(p layout.Page, classroomID string, room types.Classroom, ins t
 									Currently in World { fmt.Sprint(ins.World) } · { scene.Name }
 								}
 							</span>
-							for _, f := range ins.Flags {
-								<span class="flex items-center gap-1.5 px-2 py-0.5 rounded-box bg-error/15 text-[11.5px] font-semibold text-base-content">
-									<span class="w-[6px] h-[6px] rounded-full bg-error"></span>
-									{ flagLabel(f.Kind) }
-								</span>
+							for _, g := range ui.GroupFlags(ins.Flags) {
+								@ui.FlagChip(flagLabel(g.Kind), g.Count)
 							}
 						</div>
 					</div>
@@ -283,10 +280,10 @@ templ FractionDetail(scene types.Scene, rows []FractionQuestionStat) {
 				<tr class="text-xs font-bold opacity-60 text-left">
 					<th class="py-2"></th>
 					<th>Question</th>
-					<th>Answer</th>
-					<th class="text-center">Right</th>
-					<th class="text-center">Wrong</th>
-					<th>% correct</th>
+					<th class="w-16 px-2">Answer</th>
+					<th class="w-14 text-center">Right</th>
+					<th class="w-14 text-center">Wrong</th>
+					<th class="w-[150px] whitespace-nowrap">% correct</th>
 				</tr>
 			</thead>
 			<tbody>
